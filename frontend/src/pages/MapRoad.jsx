@@ -1,7 +1,7 @@
 import React from 'react'
 import { FaClock,FaRoad } from "react-icons/fa";
 
-const RoadMap = () => {
+const MapRoad = () => {
   return (
     <section className="w-full py-20 bg-gradient-to-br from-teal-50 via-white to-teal-100">
 
@@ -52,4 +52,4 @@ const RoadMap = () => {
   )
 }
 
-export default RoadMap
+export default MapRoad
