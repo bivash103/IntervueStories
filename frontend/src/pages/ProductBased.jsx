@@ -12,12 +12,14 @@ const ProductBased = () => {
   const [add, setAdd] = useState(false);
   const [search, setSearch] = useState('');
   const [companies, setCompanies] = useState([]);
+  const BASE_URL = import.meta.env.VITE_API_URL;
+
 
   // Fetch product-based companies
   useEffect(() => {
     const fetchCompanies = async () => {
       try {
-        const res = await fetch("/api/company?type=product");
+        const res = await fetch(`${BASE_URL}/api/company?type=product`);
         const data = await res.json();
         if (data.success) {
           setCompanies(data.companies);

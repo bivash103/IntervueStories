@@ -9,6 +9,9 @@ const Companies = () => {
   const [productCompanies, setProductCompanies] = useState([]);
   const [serviceCompanies, setServiceCompanies] = useState([]);
 
+  const BASE_URL = import.meta.env.VITE_API_URL;
+
+
   const handleClose = () => {
     setShowCard(false);
     setCompanyImage(null);
@@ -18,7 +21,7 @@ const Companies = () => {
     const fetchCompanies = async () => {
       try {
         // Fetch product-based companies
-        const productRes = await fetch("/api/company?type=product");
+        const productRes = await fetch(`${BASE_URL}/api/company?type=product`);
         const productData = await productRes.json();
         if (productData.success) {
           setProductCompanies(productData.companies);
@@ -27,7 +30,7 @@ const Companies = () => {
         }
 
         // Fetch service-based companies
-        const serviceRes = await fetch("/api/company?type=service");
+        const serviceRes = await fetch(`${BASE_URL}/api/company?type=service`);
         const serviceData = await serviceRes.json();
         if (serviceData.success) {
           setServiceCompanies(serviceData.companies);

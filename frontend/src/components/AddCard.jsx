@@ -1,14 +1,17 @@
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';
 
-
 const AddCard = ({ add, setAdd, onClose }) => {
- 
+
   const [name, setName] = useState('');
   const [type, setType] = useState('');
   const [logo, setLogo] = useState(null);
 
-  const defaultLogo = "https://t4.ftcdn.net/jpg/01/64/16/59/360_F_164165971_ELxPPwdwHYEhg4vZ3F4Ej7OmZVzqq4Ov.jpg";
+  const defaultLogo =
+    "https://t4.ftcdn.net/jpg/01/64/16/59/360_F_164165971_ELxPPwdwHYEhg4vZ3F4Ej7OmZVzqq4Ov.jpg";
+
+  // ✅ ADD THIS LINE
+  const BASE_URL = import.meta.env.VITE_API_URL;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -24,23 +27,27 @@ const AddCard = ({ add, setAdd, onClose }) => {
       formData.append('type', type);
       formData.append('logo', logo);
 
-      // Example: await fetch('/api/company', { method: 'POST', body: formData });
-      const response = await fetch("/api/company/company-create", {
-        method: "POST",
-        body: formData, // ⬅️ don't use JSON here
-      });
+      // ✅ CHANGE THIS LINE
+      const response = await fetch(
+        `${BASE_URL}/api/company/company-create`,
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
 
-     const data = await response.json();
+      const data = await response.json();
 
-     if(data.success){
+      if (data.success) {
         toast.success("Company added successfully!");
         setAdd(false);
         setName('');
         setType('');
         setLogo(null);
-     }else{
-       toast.error(data.message)
-     }
+      } else {
+        toast.error(data.message);
+      }
+
     } catch (error) {
       console.log(error);
       toast.error(error.message);
@@ -105,3 +112,4 @@ const AddCard = ({ add, setAdd, onClose }) => {
 };
 
 export default AddCard;
+

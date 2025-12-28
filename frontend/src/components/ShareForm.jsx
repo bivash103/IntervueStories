@@ -10,7 +10,8 @@ const ShareForm = ({ closeForm, companyName, companyImage, companyId }) => {
   const [intro, setIntro] = useState('');
   const [role, setRole] = useState('');
   const [tips, setTips] = useState('');
-
+  
+  const BASE_URL = import.meta.env.VITE_API_URL;
 
   const {token} = useAppContext();
 
@@ -42,7 +43,7 @@ const ShareForm = ({ closeForm, companyName, companyImage, companyId }) => {
            tips
         }
 
-        const response = await fetch('/api/interviews/create',{
+        const response = await fetch(`${BASE_URL}/api/interviews/create`,{
            method:"POST",
            headers: {
               "Content-Type": "application/json",

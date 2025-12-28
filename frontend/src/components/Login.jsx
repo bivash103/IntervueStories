@@ -9,6 +9,9 @@ const Login = ({ close }) => {   // 👈 ACCEPT close() from Hero
     const navigate = useNavigate();
     const [state, setState] = useState("login");
 
+    const BASE_URL = import.meta.env.VITE_API_URL;
+
+
     // ⬅️ FIX: use login() instead of setToken for cleaner API
     const { login } = useContext(AppContext);
 
@@ -28,7 +31,7 @@ const Login = ({ close }) => {   // 👈 ACCEPT close() from Hero
 
         try {
             const response = await axios.post(
-                `/api/user/${state === "login" ? "login" : "signup"}`,
+                `${BASE_URL}/api/user/${state === "login" ? "login" : "signup"}`,
                 {
                     name: formData.name,
                     email: formData.email,

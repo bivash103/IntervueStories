@@ -11,6 +11,9 @@ const RoleExperience = () => {
   console.log("STATE RECEIVED:", location.state);
   const navigate = useNavigate();
 
+  const BASE_URL = import.meta.env.VITE_API_URL;
+
+
   const [interviews, setInterviews] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -26,7 +29,7 @@ const RoleExperience = () => {
   useEffect(() => {
     const fetchInterviews = async () => {
       try {
-        let url = `/api/interviews/by-role?companyId=${companyId}`;
+        let url = `${BASE_URL}/api/interviews/by-role?companyId=${companyId}`;
         if (role) url += `&role=${encodeURIComponent(role)}`;
 
 

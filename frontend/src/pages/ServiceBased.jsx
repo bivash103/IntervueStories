@@ -12,10 +12,11 @@ const ServiceBased = () => {
     const [add, setAdd] = useState(false);
     const [search, setSearch] = useState('');
     const [companies, setCompanies] = useState([]);
+     const BASE_URL = import.meta.env.VITE_API_URL;
 
     // Fetch service-based companies from backend
     useEffect(() => {
-        fetch("/api/company?type=service")
+        fetch(`${BASE_URL}/api/company?type=service`)
             .then(res => res.json())
             .then(data => {
                 if (data.success) setCompanies(data.companies);
